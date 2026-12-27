@@ -147,7 +147,11 @@ final class AppState: ObservableObject {
     }
 
     func openAccessibilitySettings() {
-        AccessibilityMonitor.openSystemSettings()
+        let trusted = AccessibilityMonitor.requestTrustPrompt()
+        isAccessibilityTrusted = trusted
+        if !trusted {
+            AccessibilityMonitor.openSystemSettings()
+        }
     }
 
     /// Starts the real Cleaning Session (locks keyboard & media keys; trackpad remains active).
