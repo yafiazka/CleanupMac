@@ -134,13 +134,30 @@ if [[ "$MODE" == "universal" ]]; then
   cp -R "$APP_DIR" "$DMG_STAGE/CleanupMac.app"
   ln -s /Applications "$DMG_STAGE/Applications"
 
+  if [[ -f "$ROOT_DIR/assets/AppIcon.icns" ]]; then
+    cp "$ROOT_DIR/assets/AppIcon.icns" "$DMG_STAGE/.VolumeIcon.icns"
+  fi
+
+  DMG_RW="$ROOT_DIR/build/CleanupMac-rw.dmg"
+  rm -f "$DMG_RW"
   hdiutil create \
     -volname "CleanupMac ${VERSION}" \
     -srcfolder "$DMG_STAGE" \
     -ov \
-    -format UDZO \
-    "$DMG_PATH"
+    -format UDRW \
+    "$DMG_RW"
 
+  if [[ -f "$ROOT_DIR/assets/AppIcon.icns" ]] && command -v SetFile >/dev/null 2>&1; then
+    MOUNT_DIR="$(mktemp -d /tmp/cleanupmac-dmg-XXXXXX)"
+    hdiutil attach -readwrite -noverify -noautoopen -mountpoint "$MOUNT_DIR" "$DMG_RW" >/dev/null
+    SetFile -c icnC "$MOUNT_DIR/.VolumeIcon.icns" || true
+    SetFile -a C "$MOUNT_DIR" || true
+    hdiutil detach "$MOUNT_DIR" >/dev/null || hdiutil detach -force "$MOUNT_DIR" >/dev/null
+    rmdir "$MOUNT_DIR" || true
+  fi
+
+  hdiutil convert "$DMG_RW" -format UDZO -o "$DMG_PATH" >/dev/null
+  rm -f "$DMG_RW" "$DMG_STAGE/.VolumeIcon.icns"
   rm -rf "$DMG_STAGE"
 
   echo "==> Generating SHA256SUMS.txt..."

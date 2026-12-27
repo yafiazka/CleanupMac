@@ -13,14 +13,15 @@ Download the latest Universal macOS release from [GitHub Releases](https://githu
 
 ### First-Launch Note (Unsigned / Ad-Hoc Open-Source Build)
 
-Because CleanupMac is distributed as a free open-source build without a paid Apple Developer notarization certificate, macOS Gatekeeper may warn on first launch. To open it:
+Because CleanupMac is distributed as a free open-source build without a paid Apple Developer notarization certificate, macOS Gatekeeper may show **"CleanupMac" Not Opened** on first launch. To open it:
 
 1. Move `CleanupMac.app` into `/Applications`.
-2. Right-click `CleanupMac.app` and select **Open**, or run once in Terminal:
+2. Run this once in **Terminal** (clears only the browser download quarantine flag on `CleanupMac.app`):
    ```bash
    xattr -cr /Applications/CleanupMac.app
    ```
-3. Grant **Accessibility** permission when prompted (click the `?` **Permission Guide** button inside the app for step-by-step instructions, including macOS 27's *Override System Protections* dialog).
+3. Launch **CleanupMac** from **Applications** or Spotlight.
+4. Grant **Accessibility** permission when prompted (click the `?` **Permission Guide** button inside the app for step-by-step instructions, including macOS 27's *Override System Protections* dialog).
 
 ## Features
 
